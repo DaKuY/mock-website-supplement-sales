@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mock supplement storefront with AI-style catalog prompts" />
+  <title>Freedom Mock Wellness — Individual Supplements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Freedom Mock Wellness</strong>
+          <small>Individual supplements &amp; bundles</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#catalog">Shop</a>
+        <a href="#prompt-console">Manage with prompts</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Science-backed · GMP-inspired mock</p>
+        <h1>Find your health freedom — one supplement at a time.</h1>
+        <p class="lead">
+          Browse our individual formulas below. Use the prompt console to add products, update pricing,
+          remove discontinued items, or rebrand bundles — the way you would with an AI assistant.
+        </p>
+        <div class="trust-row">
+          <span>Third-party tested*</span>
+          <span>Non-GMO*</span>
+          <span>Made in USA*</span>
+        </div>
+        <p class="fine-print">*Mock badges for demonstration only.</p>
+      </div>
+      <div class="hero-card">
+        <h2>Try a prompt</h2>
+        <p>Copy into the console below:</p>
+        <code class="sample-prompt">add Ashwagandha Root supplement for $27.99</code>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="prompt-console" class="prompt-console" aria-labelledby="console-heading">
+      <div class="console-header">
+        <div>
+          <h2 id="console-heading">Catalog prompt console</h2>
+          <p>Type natural-language instructions. This demo parses your text locally — no API key required.</p>
+        </div>
+        <button type="button" id="reset-catalog" class="btn btn-ghost">Reset demo catalog</button>
+      </div>
+
+      <form id="prompt-form" class="prompt-form">
+        <label for="prompt-input" class="visually-hidden">Catalog instruction</label>
+        <textarea
+          id="prompt-input"
+          name="prompt"
+          rows="3"
+          placeholder="e.g. add Collagen Peptides supplement for $39.99"
+          spellcheck="true"
+        ></textarea>
+        <div class="prompt-actions">
+          <button type="submit" class="btn btn-primary">Run prompt</button>
+          <span id="prompt-status" class="prompt-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <details class="examples">
+        <summary>Example prompts</summary>
+        <ul>
+          <li><button type="button" class="example-chip" data-prompt="add Magnesium Glycinate supplement for $29.99">Add product</button></li>
+          <li><button type="button" class="example-chip" data-prompt="Vitamin C 1000mg is no longer for sale, remove it from the website">Remove product</button></li>
+          <li><button type="button" class="example-chip" data-prompt="set Probiotic Complex price to $34.50">Update price</button></li>
+          <li><button type="button" class="example-chip" data-prompt="rebrand Daily Wellness bundle to Back2School pack">Rebrand bundle</button></li>
+          <li><button type="button" class="example-chip" data-prompt="bundle Omega-3 Fish Oil and Vitamin D3 5000 IU as Holi-Pack for $49.99">Create bundle</button></li>
+        </ul>
+      </details>
+
+      <div id="activity-log" class="activity-log" aria-label="Recent catalog changes"></div>
+    </section>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-heading">
+      <div class="catalog-header">
+        <h2 id="catalog-heading">Individual supplements</h2>
+        <p id="product-count"></p>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mock storefront for Cloud Agent demo · Catalog stored in your browser</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
